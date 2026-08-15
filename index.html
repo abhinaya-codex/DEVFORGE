@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevForge — The Offline Developer Workspace</title>
+<meta name="description" content="Build. Debug. Learn. Analyze. Ship. A 100% client-side, API-free developer workspace.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SKIP LINK -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- BOOT SCREEN -->
+<div id="boot" class="boot" aria-hidden="true">
+  <div class="boot__inner">
+    <div class="boot__logo">DEVFORGE</div>
+    <div class="boot__bar"><div class="boot__bar-fill"></div></div>
+    <div class="boot__line">initializing local workspace…</div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- SIDEBAR (desktop) -->
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span class="brand-name">DEVFORGE</span>
+    </div>
+
+    <nav class="sidebar__nav" id="sidebar-nav">
+      <!-- populated by app.js -->
+    </nav>
+
+    <div class="sidebar__footer">
+      <button class="btn btn--ghost btn--sm" id="theme-toggle" title="Toggle theme (T)">
+        <span id="theme-icon">◐</span> <span class="btn-label">Theme</span>
+      </button>
+      <a class="btn btn--ghost btn--sm" href="https://github.com/abhinaya-codex" target="_blank" rel="noopener">
+        <span aria-hidden="true">★</span> <span class="btn-label">Star DevForge</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="drawer-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <button class="cmdk-trigger" id="cmdk-trigger">
+        <span aria-hidden="true">⌘</span>
+        <span>Search tools, modules, commands…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <div class="topbar__status" id="topbar-status" title="Local session status">
+        <span class="dot dot--live" aria-hidden="true"></span>
+        <span id="session-clock">00:00:00</span>
+        <span class="status-sep">·</span>
+        <span id="status-tools">0 tools run</span>
+        <span class="status-sep">·</span>
+        <span class="status-offline">no server · no tracking</span>
+      </div>
+      <a class="icon-btn only-mobile" href="https://github.com/abhinaya-codex" target="_blank" rel="noopener" aria-label="GitHub">⭐</a>
+    </header>
+
+    <main id="main" class="content" tabindex="-1">
+      <!-- module views injected here by router.js -->
+    </main>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation"></nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__panel" id="drawer-panel"></div>
+  <button class="drawer__scrim" id="drawer-scrim" aria-label="Close menu"></button>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk__scrim" id="cmdk-scrim"></div>
+  <div class="cmdk__box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="cmdk-input" class="cmdk__input" type="text" placeholder="Type a command or search…" autocomplete="off">
+    <div id="cmdk-results" class="cmdk__results"></div>
+    <div class="cmdk__hint"><kbd>↑↓</kbd> navigate <kbd>↵</kbd> select <kbd>esc</kbd> close</div>
+  </div>
+</div>
+
+<!-- TERMINAL -->
+<div class="term" id="term" hidden>
+  <div class="term__head">
+    <span>devforge — local terminal</span>
+    <button class="icon-btn" id="term-close" aria-label="Close terminal">✕</button>
+  </div>
+  <div class="term__body" id="term-body"></div>
+  <div class="term__inputline">
+    <span class="term__prompt">devforge&gt;</span>
+    <input id="term-input" class="term__input" type="text" autocomplete="off" spellcheck="false">
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" hidden></div>
+
+<template id="tpl-card"></template>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/tools/json.js"></script>
+<script src="js/tools/regex.js"></script>
+<script src="js/tools/jwt.js"></script>
+<script src="js/tools/encoding.js"></script>
+<script src="js/tools/uuid.js"></script>
+<script src="js/tools/hash.js"></script>
+<script src="js/tools/time.js"></script>
+<script src="js/tools/color.js"></script>
+<script src="js/tools/diff.js"></script>
+<script src="js/tools/minifier.js"></script>
+<script src="js/build/readme.js"></script>
+<script src="js/build/gitignore.js"></script>
+<script src="js/build/license.js"></script>
+<script src="js/build/structure.js"></script>
+<script src="js/build/oss.js"></script>
+<script src="js/api-playground.js"></script>
+<script src="js/learning/roadmaps.js"></script>
+<script src="js/learning/explorer.js"></script>
+<script src="js/learning/buglab.js"></script>
+<script src="js/analyzer/analyzer.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/command-palette.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/router.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
